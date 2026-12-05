@@ -1,0 +1,58 @@
+[
+  {
+    "file": "septa_gtfs_v202503161.zip",
+    "url": "https://github.com/septadev/GTFS/releases/download/v202503161/gtfs_public.zip",
+    "bytes": 20399305,
+    "sha256": "d8fdafc7942cac02acb74a1c6fc0583b3e61b3fd20bc3ea1126604321313017a",
+    "snapshot_recorded_utc": "2026-10-28T17:49:27.634961+00:00"
+  },
+  {
+    "file": "tl_2024_42_tract.zip",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_42_tract.zip",
+    "bytes": 13057777,
+    "sha256": "934e5ee0973b2f57359bf43c810b547aacaaee17069bcbbe5b6b610006dcc71b",
+    "snapshot_recorded_utc": "2026-10-28T17:49:25.129107+00:00"
+  },
+  {
+    "file": "acsdt5y2024-b01003.dat",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
+    "bytes": 18313708,
+    "sha256": "38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90",
+    "snapshot_recorded_utc": "2026-10-28T17:49:23.228180+00:00"
+  },
+  {
+    "file": "acsdt5y2024-b19013.dat",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+    "bytes": 17917916,
+    "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+    "snapshot_recorded_utc": "2026-10-28T17:49:23.310645+00:00"
+  },
+  {
+    "file": "acsdt5y2024-b08201.dat",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08201.dat",
+    "bytes": 65043091,
+    "sha256": "2f64e698223ba83f97b67dde4a34961a02f230e0359ffc69b9657b89a3df6b4d",
+    "snapshot_recorded_utc": "2026-10-28T17:49:25.346349+00:00"
+  },
+  {
+    "file": "ACS20245YR_Table_Shells.txt",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt",
+    "bytes": 5622840,
+    "sha256": "5b46f4af873744a415c4974204010db976e2a61ff916674732f81c496a6b517d",
+    "snapshot_recorded_utc": "2026-10-28T17:49:23.601924+00:00"
+  },
+  {
+    "file": "septa_release.json",
+    "url": "https://api.github.com/repos/septadev/GTFS/releases/tags/v202503161",
+    "bytes": 3506,
+    "sha256": "18f8494d5469b2fc9ef77b5a9392281a085d60ed1dbb37cc4512c7bf097eaf60",
+    "snapshot_recorded_utc": "2026-10-28T17:49:23.835387+00:00"
+  },
+  {
+    "file": "septa_gis_item.json",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/b227f3ddbe3e47b4bcc7b7c65ef2cef6?f=json",
+    "bytes": 1324,
+    "sha256": "5dd9e64ea2faae8295f0061f2c75a1674dce0c339c6ecbff18ffdd64dd2bdb57",
+    "snapshot_recorded_utc": "2026-10-28T17:49:23.966532+00:00"
+  }
+]

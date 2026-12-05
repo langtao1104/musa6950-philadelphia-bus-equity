@@ -1,0 +1,12 @@
+variant,model,validation_mae,validation_r2,negative_predictions
+with_income,random_forest_depth_4_leaf_8,11.101334257504115,0.4533182314648253,0
+with_income,linear,11.127498621551094,0.48845596181516415,0
+with_income,random_forest_depth_None_leaf_8,11.140044223093998,0.4455130719037095,0
+with_income,random_forest_depth_4_leaf_3,11.369631185367476,0.4373561551150127,0
+without_income,linear,11.49798831207053,0.43567166893843967,0
+with_income,random_forest_depth_None_leaf_3,11.734443005915706,0.39790502952192597,0
+without_income,random_forest_depth_4_leaf_8,11.840985302580593,0.3739346535309642,0
+without_income,random_forest_depth_None_leaf_8,11.856815399850005,0.3641308010408889,0
+without_income,random_forest_depth_4_leaf_3,12.134769511451276,0.33471439500107647,0
+without_income,random_forest_depth_None_leaf_3,12.2193263722343,0.29342443045173083,0
+without_income,mean_baseline,15.159462773023764,-0.026231127310148095,0

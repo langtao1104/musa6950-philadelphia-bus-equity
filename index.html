@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Philadelphia Bus Stop Equity | Lang Tao</title>
+<meta name="description" content="MUSA 6950 final project: bus stop distribution, income and spatial prediction in Philadelphia.">
+<link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main navigation"><a class="brand" href="#main">Lang Tao <span>MUSA 6950</span></a><div><a href="#maps">Maps</a><a href="#methods">Methods</a><a href="#results">Results</a><a href="#downloads">Files</a></div></nav></header>
+<main id="main"><section class="intro">
+<h1>Bus Stop Distribution and Income-Based Spatial Equity in Philadelphia</h1>
+<p class="lead">Does income help predict where bus boarding stops are concentrated, after accounting for population density and households without a car?</p>
+<p>Income adds modest predictive information in this analysis. Adding it reduces test error by <strong>4.3% for linear regression</strong> and <strong>9.0% for random forest</strong>. These findings describe the existing network; they do not establish whether transit service is fair.</p>
+<div class="actions"><a class="button" href="MUSA6950_Final_Report_Lang_Tao.pdf">Read the report</a><a class="secondary" href="https://github.com/langtao1104/musa6950-philadelphia-bus-equity">Code and data on GitHub</a></div>
+<dl class="facts"><div><dt>7,690</dt><dd>unique boarding stops</dd></div><div><dt>408</dt><dd>Philadelphia census tracts</dd></div><div><dt>375</dt><dd>tracts with complete model data</dd></div></dl>
+</section>
+<section id="maps"><h2>Explore the spatial patterns</h2>
+<p>Stop density is the number of boarding stops per square kilometer of land. Income and stop density do not follow the same pattern across Philadelphia.</p>
+<div class="map-options" role="group" aria-label="Choose a map">
+<button type="button" data-map="patterns" aria-pressed="true">Income and stop density</button>
+<button type="button" data-map="split" aria-pressed="false">Geographic split</button>
+<button type="button" data-map="errors" aria-pressed="false">Test prediction errors</button></div>
+<figure class="map-frame"><img id="map-image" src="results/analysis_20261130_220720_635760/income_and_bus_stop_density.png" alt="Maps of median household income and bus boarding stop density in Philadelphia census tracts."><figcaption id="map-caption" aria-live="polite">All 408 tracts appear on the maps. Gray income areas have no valid income estimate. Sources: SEPTA Spring 2025, ACS 2020–2024 and TIGER/Line 2024.</figcaption></figure>
+</section>
+<section id="methods"><h2>Data and methodology</h2>
+<p>I combined three public sources, using census tracts as the unit of analysis. Each stop ID is counted once even when several routes share it. Opposite-direction stops and separate boarding bays remain distinct.</p>
+<div class="table-wrap"><table><caption>Sources used in the recorded analysis</caption><thead><tr><th>Source</th><th>Coverage</th><th>Use</th></tr></thead><tbody>
+<tr><th><a href="https://github.com/septadev/GTFS/releases/tag/v202503161">SEPTA Spring 2025 GTFS</a></th><td>March 24–30, 2025</td><td>Scheduled boarding stops for route types 3 and 11</td></tr>
+<tr><th><a href="https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/">ACS five-year estimates</a></th><td>2020–2024</td><td>Income (B19013), population (B01003) and vehicle availability (B08201)</td></tr>
+<tr><th><a href="https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_42_tract.zip">Census TIGER/Line</a></th><td>2024 Philadelphia tracts</td><td>Tract boundaries and land area</td></tr></tbody></table></div>
+<p>Predictors are population per land km² and the share of households without a vehicle, with a second version of each model adding median household income. The no-car share is B08201_002E divided by B08201_001E. Negative ACS missing-value codes are excluded, not treated as zero.</p>
+<p>I grouped tract centroids into <strong>3 km grid cells</strong> in EPSG:26918 and assigned whole groups to training, validation or testing using seed 42: <strong>200 / 74 / 101 tracts</strong>. There is no buffer; neighboring cells can fall into different sets. The 33 tracts without complete data remain on the descriptive maps.</p>
+<p>The models are a training-mean baseline, linear regression and random forest. Linear-model inputs are standardized using training data only. Each forest has 200 trees. Validation MAE selected depth 4 and minimum leaf size 8 from a small grid of alternatives. The five final model comparisons were fixed before test evaluation, and models were not refit on validation data.</p>
+</section>
+<section id="results"><h2>What the models found</h2>
+<div class="table-wrap"><table class="scores"><caption>Performance on the fixed spatial split</caption><thead><tr><th>Model</th><th>Validation MAE</th><th>Test MAE</th><th>Test R²</th></tr></thead><tbody><tr class=""><th scope="row">Mean baseline</th><td>15.16</td><td>19.77</td><td>-0.052</td></tr><tr class=""><th scope="row">Linear regression without income</th><td>11.50</td><td>14.33</td><td>0.409</td></tr><tr class=""><th scope="row">Random forest without income</th><td>11.84</td><td>15.19</td><td>0.336</td></tr><tr class=""><th scope="row">Linear regression with income</th><td>11.13</td><td>13.71</td><td>0.479</td></tr><tr class="primary"><th scope="row">Random forest with income *</th><td>11.10</td><td>13.82</td><td>0.419</td></tr></tbody></table></div>
+<p class="note">* Primary model chosen by validation MAE. MAE is measured in stops per land km²; lower is better. All test scores use the same 101 tracts. R² is not classification accuracy and can be negative.</p>
+<p>The selected forest has test MAE <strong>13.82</strong> and R² <strong>0.419</strong>. Linear regression with income performs slightly better on the test set, at MAE 13.71, but I do not change the selected model after seeing test results. The forest's very small validation advantage does not persist on the test set.</p>
+<figure><img src="results/analysis_20261130_220720_635760/test_performance.png" alt="Validation and test mean absolute error by model, alongside observed and predicted test stop density."><figcaption>Saved model comparisons and test predictions. The forest underpredicts some high-density tracts; test densities reach about 135 stops/km², above the training maximum of about 85.</figcaption></figure>
+<h3>No simple income gradient</h3><p>Median stop density is about 33, 27, 24 and 39 stops/km² across income quartiles, from lowest to highest. Both ends are higher than the middle. These are unadjusted, equally weighted tract comparisons, not measures of adequate service.</p>
+<figure class="compact"><img src="results/analysis_20261130_220720_635760/income_group_comparison.png" alt="Stop density comparison across four income groups, showing no steady increase or decrease with income."><figcaption>375 eligible tracts grouped by income. These descriptive comparisons include all model-eligible tracts and are separate from model fitting.</figcaption></figure>
+</section>
+<section id="limits"><h2>What this says about equity</h2>
+<p>Income helps predict observed stop density beyond population density and vehicle availability. It does not establish a causal effect, the direction of an adjusted income relationship, or the fairness of the network.</p>
+<ul><li><strong>Stops are only one part of access.</strong> Counts leave out frequency, reliability, walking barriers and destinations. Residents can use stops across tract boundaries.</li>
+<li><strong>Coverage has limits.</strong> ACS estimates have sampling error, and their five-year period differs from the transit snapshot. The route-type filter excludes nine additional Route 36 bus-segment stops because the feed codes that route as type 0.</li>
+<li><strong>One split is not a certainty.</strong> Results have no significance tests or uncertainty intervals, and adjacent geographic groups may remain spatially related.</li>
+<li><strong>Prediction errors are not unmet need.</strong> The models learn the current network, not a standard for fair allocation.</li></ul>
+<p>Next steps would add service frequency and walking access to destinations, and repeat evaluation across several geographic splits.</p></section>
+<section id="downloads"><h2>Report, slides and reproducible files</h2>
+<p>The notebook includes its saved execution outputs. The data package contains the tract indicators, split, predictions, tables and source records used here. The README explains how to reproduce the analysis.</p>
+<ul class="downloads"><li><a href="MUSA6950_Final_Report_Lang_Tao.pdf">Final report (PDF, 5 pages)</a></li><li><a href="MUSA6950_Final_Presentation_Lang_Tao.pptx">Presentation slides (PowerPoint)</a></li><li><a href="Philadelphia_Bus_Equity_Final.html">View the executed notebook</a></li><li><a href="Philadelphia_Bus_Equity_Final.ipynb" download>Download the notebook</a></li><li><a href="Philadelphia_Bus_Equity_Final.py" download>Python source</a></li><li><a href="analysis_data_and_results.zip" download>Analysis data and results (ZIP)</a></li><li><a href="https://github.com/langtao1104/musa6950-philadelphia-bus-equity">GitHub repository and README</a></li></ul>
+</section></main><footer><p>Lang Tao · MUSA 6950 · University of Pennsylvania · Fall 2026</p><p>AI assistance was used for code development, result checks and drafting. Findings are supported by the executed analysis and recorded outputs. This is a student project, not a SEPTA service assessment.</p></footer></body></html>

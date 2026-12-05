@@ -1,0 +1,60 @@
+{
+  "seed": 42,
+  "grid_size_m": 3000,
+  "training_tracts": 200,
+  "validation_tracts": 74,
+  "test_tracts": 101,
+  "models": [
+    {
+      "variant": "without_income",
+      "model": "mean_baseline",
+      "features": [
+        "population_density",
+        "zero_vehicle_share"
+      ]
+    },
+    {
+      "variant": "without_income",
+      "model": "linear",
+      "features": [
+        "population_density",
+        "zero_vehicle_share"
+      ]
+    },
+    {
+      "variant": "without_income",
+      "model": "random_forest_depth_4_leaf_8",
+      "features": [
+        "population_density",
+        "zero_vehicle_share"
+      ]
+    },
+    {
+      "variant": "with_income",
+      "model": "linear",
+      "features": [
+        "population_density",
+        "zero_vehicle_share",
+        "income"
+      ]
+    },
+    {
+      "variant": "with_income",
+      "model": "random_forest_depth_4_leaf_8",
+      "features": [
+        "population_density",
+        "zero_vehicle_share",
+        "income"
+      ]
+    }
+  ],
+  "primary_model_by_validation_mae": [
+    "with_income",
+    "random_forest_depth_4_leaf_8"
+  ],
+  "selection_rule": "Lowest validation MAE, with deterministic name tie-breaking",
+  "refit_on_validation": false,
+  "clip_negative_predictions": false,
+  "test_tuning": false,
+  "frozen_at_utc": "2026-11-30T22:07:24.507316+00:00"
+}

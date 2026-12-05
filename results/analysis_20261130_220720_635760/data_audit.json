@@ -1,0 +1,34 @@
+{
+  "reference_week": [
+    "2025-03-24",
+    "2025-03-30"
+  ],
+  "route_types": [
+    3,
+    11
+  ],
+  "tracts_total": 408,
+  "model_eligible_tracts": 375,
+  "income_unavailable_tracts": 33,
+  "philadelphia_unique_bus_stops": 7690,
+  "regional_unique_bus_stops": 13067,
+  "zero_stop_tracts": 4,
+  "boundary_stop_count": 0,
+  "outside_stops_within_100m": 77,
+  "splits": {
+    "train": 200,
+    "test": 101,
+    "validation": 74
+  },
+  "test_evaluated": true,
+  "grid_size_m": 3000,
+  "random_seed": 42,
+  "best_validation_candidate": {
+    "variant": "with_income",
+    "model": "random_forest_depth_4_leaf_8",
+    "validation_mae": 11.101334257504115,
+    "validation_r2": 0.4533182314648253,
+    "negative_predictions": 0
+  },
+  "test_model_count": 5
+}
